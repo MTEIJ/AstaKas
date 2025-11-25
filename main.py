@@ -19,7 +19,6 @@ CONVERT_FILE = True
 START_DATE = input("Enter start date (DD-MM-YYYY): ")
 END_DATE = input("Enter end date (DD-MM-YYYY): ")
 
-
 # --- Remove unnecessary lines from the E-Boekhouden export ---
 lines_to_delete = [0, 1, 2, 3, 4, 5, 6, 7, 8, 10]
 
@@ -81,8 +80,6 @@ df_total.columns = ['Not in bank', 'Amount EBH', 'Not in EBH', 'Amount bank']
 
 # --- Present and export data
 df_total = df_total.to_csv('Faults in the current bankaccount.csv', index=False)
-# df_not_BANK.to_csv('Not found in bank.csv', index=False)
-# df_not_EBH.to_csv('Not found in E-boekhouden.csv', index=False)
 
 print(f'Total mismatches EBH = {len(df_not_EBH)}')
 print(f'Total mismatches bank = {len(df_not_BANK)}')
